@@ -1,0 +1,51 @@
+# hexo-theme-redefine 的覆盖配置：只写要改的项，其余用主题默认值
+# 主题完整配置（带注释）见 node_modules/hexo-theme-redefine/_config.yml
+# 文档：https://redefine-docs.ohevan.com
+
+# 站点信息（主题默认值是主题作者自己的信息，必须覆盖）
+info:
+  title: 0xErrUp
+  subtitle: 个人博客
+  author: 0xErrUp
+  url: https://0xErrUp.github.io
+
+# 首页横幅大标题（默认是 "Theme Redefine"）
+home_banner:
+  title: 0xErrUp
+
+# 顶部导航栏菜单（默认只开了 Home）
+navbar:
+  links:
+    Home:
+      path: /
+      icon: fa-regular fa-house
+    Archives:
+      path: /archives
+      icon: fa-regular fa-archive
+
+# 侧边栏菜单
+home:
+  sidebar:
+    links:
+      Archives:
+        path: /archives
+        icon: fa-regular fa-archive
+
+articles:
+  # 字数统计需要 hexo-wordcount 插件，尚未安装
+  word_count:
+    enable: false
+
+# 评论系统需要自己搭服务端（waline、giscus 等），暂不开启
+comment:
+  enable: false
+
+footer:
+  # 建站时间（默认是主题作者网站的建站时间）
+  start: 2026/12/05 00:00:00
+
+global:
+  open_graph:
+    # 默认是主题的宣传图和简介，清空后回退到站点配置的 description
+    image:
+    description:

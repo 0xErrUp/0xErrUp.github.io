@@ -3,12 +3,12 @@
 ## Source: https://github.com/hexojs/hexo/
 
 # Site
-title: Hexo
+title: 0xErrUp
 subtitle: ''
-description: ''
-keywords:
-author: John Doe
-language: en
+description: 0xErrUp 的个人博客
+keywords: 0xErrUp, Blog, 博客
+author: 0xErrUp
+language: zh-CN
 timezone: ''
 
 # URL
@@ -96,7 +96,7 @@ ignore:
 # Extensions
 ## Plugins: https://hexo.io/plugins/
 ## Themes: https://hexo.io/themes/
-theme: oranges
+theme: redefine
 
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment
