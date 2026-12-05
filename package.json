@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "build": "hexo generate",
+    "check:posts": "node tools/check-posts.js",
     "clean": "hexo clean",
     "deploy": "hexo deploy",
     "server": "hexo server"
