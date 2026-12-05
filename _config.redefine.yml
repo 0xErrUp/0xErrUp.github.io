@@ -9,6 +9,10 @@ info:
   author: 0xErrUp
   url: https://0xErrUp.github.io
 
+# 主题色：链接悬浮、按钮、分页、标签等强调色都用它（默认是深红 #A31F34）
+colors:
+  primary: '#7C3AED'
+
 # 头像：显示在首页侧边栏（80×80 圆角方形）和文章页的作者信息里
 # avatar.jpg 是从原图以脸部为中心裁出的 512×512 小图
 # favicon 是浏览器标签页上的小图标，从头像导出的 192×192 PNG
