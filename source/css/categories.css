@@ -1,0 +1,75 @@
+/* 分类总览页（/categories/）的卡片样式。
+   通过 _config.redefine.yml 里的 inject 引入；列表由 Hexo 自动生成，这里只改外观。
+   颜色全部取自主题变量，明暗模式自动适配。 */
+
+/* 卡片网格：每行按宽度自动排列 */
+.page-template-container .category-list-content .all-category-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  padding-left: 0;
+}
+
+.page-template-container .category-list-content .all-category-list > .all-category-list-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: auto;
+  padding: 20px 22px;
+  font-size: 1.2rem;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background-color: var(--second-background-color);
+  box-shadow: var(--redefine-box-shadow-flat);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* 分类名前面的文件夹图标 */
+.page-template-container .category-list-content .all-category-list > .all-category-list-item::before {
+  content: '\f07b';
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  font-family: 'Font Awesome 6 Free';
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: var(--primary-color);
+  background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+}
+
+/* 分类名：去掉主题默认的粗下划线 */
+.page-template-container .category-list-content .all-category-list > .all-category-list-item > .all-category-list-link {
+  flex: 1;
+  border-bottom: none;
+  color: var(--default-text-color);
+  transition: color 0.2s ease;
+}
+
+/* 篇数角标，显示成“1 篇” */
+.page-template-container .category-list-content .all-category-list > .all-category-list-item span.all-category-list-count {
+  margin-left: 0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--second-text-color);
+}
+
+.page-template-container .category-list-content .all-category-list > .all-category-list-item span.all-category-list-count::after {
+  content: ' 篇';
+}
+
+/* 悬浮：卡片上浮并描上主题色边框，分类名变成主题色 */
+.page-template-container .category-list-content .all-category-list > .all-category-list-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary-color);
+  box-shadow: var(--redefine-box-shadow-flat-hover);
+}
+
+.page-template-container .category-list-content .all-category-list > .all-category-list-item:hover > .all-category-list-link {
+  color: var(--primary-color);
+}

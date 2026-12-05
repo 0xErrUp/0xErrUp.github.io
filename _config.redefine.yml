@@ -69,3 +69,9 @@ global:
     # 默认是主题的宣传图和简介，清空后回退到站点配置的 description
     image:
     description:
+
+# 注入自定义内容：引入一个样式文件，美化分类总览页的卡片（样式在 source/css/categories.css）
+inject:
+  enable: true
+  head:
+    - '<link rel="stylesheet" href="/css/categories.css">'
