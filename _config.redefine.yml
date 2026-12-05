@@ -9,9 +9,12 @@ info:
   author: 0xErrUp
   url: https://0xErrUp.github.io
 
-# 首页横幅大标题（默认是 "Theme Redefine"）
+# 首页横幅：大标题（默认是 "Theme Redefine"）和背景图（图片放在站点根目录 source/images/ 下）
 home_banner:
   title: 0xErrUp
+  image:
+    light: /images/mountain-landscape-3840x2160-26973.png
+    dark: /images/mountain-landscape-3840x2160-26973.png
 
 # 顶部导航栏菜单（默认只开了 Home）
 navbar:
