@@ -238,6 +238,7 @@ info:
 
 defaults:
   avatar: /images/avatar.jpg
+  favicon: /images/favicon.png
 
 home_banner:
   title: 0xErrUp

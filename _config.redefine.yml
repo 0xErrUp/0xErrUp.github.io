@@ -11,8 +11,10 @@ info:
 
 # 头像：显示在首页侧边栏（80×80 圆角方形）和文章页的作者信息里
 # avatar.jpg 是从原图以脸部为中心裁出的 512×512 小图
+# favicon 是浏览器标签页上的小图标，从头像导出的 192×192 PNG
 defaults:
   avatar: /images/avatar.jpg
+  favicon: /images/favicon.png
 
 # 首页横幅：大标题（默认是 "Theme Redefine"）和背景图（图片放在站点根目录 source/images/ 下）
 home_banner:
