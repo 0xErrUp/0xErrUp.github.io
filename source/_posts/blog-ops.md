@@ -8,7 +8,7 @@ tags:
   - 博客
 ---
 
-这篇文章记录我从零开始搭建这个博客的全过程：准备环境、初始化 Hexo、部署到 GitHub Pages、修改站点配置、更换主题并做个性化配置，最后是日常写作和发布的流程，以及一路踩过的坑。
+这篇文章记录从零搭建一个 Hexo 个人博客的全过程：准备环境、初始化 Hexo、部署到 GitHub Pages、修改站点配置、更换主题并做个性化配置，最后是日常写作和发布的流程，以及常见问题和解决方法。
 
 ## 整体思路
 
@@ -18,11 +18,11 @@ tags:
 
 全程免费，不需要自己买服务器和域名，以后想用自己的域名也可以随时绑定。
 
-部署部分我完全按照 Hexo 官方文档的 GitHub Actions 方案来做，官方原文在这里：[在 GitHub Pages 上部署 Hexo](https://hexo.io/docs/github-pages)。
+部署部分按照 Hexo 官方文档的 GitHub Actions 方案进行，官方原文在这里：[在 GitHub Pages 上部署 Hexo](https://hexo.io/docs/github-pages)。
 
 ## 一、环境准备
 
-我的机器是一台 Ubuntu 24.04 的虚拟机。Hexo 依赖 Node.js，我用 nvm 来安装和管理 Node 版本，以后升级方便。
+以 Ubuntu 24.04 为例。Hexo 依赖 Node.js，推荐用 nvm 来安装和管理 Node 版本，以后升级方便。
 
 ```bash
 # 安装 nvm（版本号以 nvm 官方 README 为准）
@@ -97,7 +97,7 @@ Hi <用户名>! You've successfully authenticated, but GitHub does not provide s
 
 - **名字**：`<用户名>.github.io`
 - **可见性**：Public。免费账号的 Pages 只能从公开仓库发布。
-- **哈希算法**：保持默认的 SHA-1，原因见文末“踩过的坑”。
+- **哈希算法**：保持默认的 SHA-1，原因见文末“常见问题与解决方法”。
 - **其他**：不要勾选 README、.gitignore、License，保持空仓库，稍后直接推送。
 
 ### 3. 把站点推上去
@@ -126,7 +126,7 @@ git push -u origin main
 
 在本地站点目录里新建 `.github/workflows/pages.yml`。`.github` 是以点开头的隐藏目录，`hexo init` 生成的目录里已经有它，里面放着一个 `dependabot.yml`。
 
-下面的内容出自 Hexo 官方文档，我只把 Node 版本改成了自己电脑上的大版本：
+下面的内容出自 Hexo 官方文档，只需要把 Node 版本改成与自己电脑一致的大版本：
 
 ```yaml
 name: Pages
@@ -194,17 +194,17 @@ jobs:
 
 ## 四、站点配置
 
-打开 `_config.yml`，把默认值换成自己的。下面是我改动的几项：
+打开 `_config.yml`，把默认值换成自己的信息。需要改动的几项如下，`<name>` 和 `<用户名>` 换成实际内容：
 
 ```yaml
-title: 0xErrUp
+title: <name>
 subtitle: ''
-description: 0xErrUp 的个人博客
-keywords: 0xErrUp, Blog, 博客
-author: 0xErrUp
+description: <name> 的个人博客
+keywords: <name>, Blog, 博客
+author: <name>
 language: zh-CN
 
-url: https://0xErrUp.github.io
+url: https://<用户名>.github.io
 permalink: :year/:month/:day/:title/
 ```
 
@@ -216,10 +216,10 @@ permalink: :year/:month/:day/:title/
 
 Hexo 的主题可以在[主题商店](https://hexo.io/themes/)里挑，安装方式有两种：
 
-- **git clone 到 `themes/` 目录**：我最初用的 oranges 主题就是这样装的，方便直接改主题源码，但更新时要手动拉取。
-- **npm 安装**：现在用的 Redefine 是这种方式，一条命令就能安装，以后用 `npm update` 升级，GitHub Actions 构建时也会自动装上。
+- **git clone 到 `themes/` 目录**：方便直接改主题源码，但更新时要手动拉取。
+- **npm 安装**：一条命令就能安装，以后用 `npm update` 升级，GitHub Actions 构建时也会自动装上。
 
-我最后选了 [Redefine](https://github.com/EvanNotFound/hexo-theme-redefine)，简洁、功能全，[文档](https://redefine-docs.ohevan.com)也清楚。
+下面以 [Redefine](https://github.com/EvanNotFound/hexo-theme-redefine) 为例，它简洁、功能全，[文档](https://redefine-docs.ohevan.com)也清楚。
 
 ### 1. 安装并启用
 
@@ -227,21 +227,21 @@ Hexo 的主题可以在[主题商店](https://hexo.io/themes/)里挑，安装方
 npm install hexo-theme-redefine@latest
 ```
 
-然后把 `_config.yml` 里的 `theme` 改成 `redefine`，再在站点根目录新建 `_config.redefine.yml`。这个文件只写要改的项，没写的自动沿用主题的默认值。下面是我的完整内容：
+然后把 `_config.yml` 里的 `theme` 改成 `redefine`，再在站点根目录新建 `_config.redefine.yml`。这个文件只写要改的项，没写的自动沿用主题的默认值。一份完整的示例如下，`<name>` 和 `<用户名>` 换成实际内容：
 
 ```yaml
 info:
-  title: 0xErrUp
+  title: <name>
   subtitle: 个人博客
-  author: 0xErrUp
-  url: https://0xErrUp.github.io
+  author: <name>
+  url: https://<用户名>.github.io
 
 defaults:
   avatar: /images/avatar.jpg
   favicon: /images/favicon.png
 
 home_banner:
-  title: 0xErrUp
+  title: <name>
   image:
     light: /images/banner.png
     dark: /images/banner.png
@@ -280,7 +280,7 @@ global:
 
 这个文件是一定要写的，因为主题自带的默认配置里填的是主题作者自己的信息：标题是 "Theme Redefine"，作者是 "The Redefine Team"，建站时间是 2022 年，评论系统还指向一个示例服务器。不覆盖的话，这些都会原样显示在网站上。
 
-下面逐项说明我改了什么。
+各配置项说明如下。
 
 ### 2. 横幅背景图
 
@@ -288,20 +288,20 @@ global:
 
 主题自带的默认背景只有一组（明暗各一张），想换别的只能用自己的图。建议用宽度 1920 以上的横版大图，否则在大屏幕上会模糊。
 
-### 3. 头像
+### 3. 头像和标签页图标
 
-头像显示在首页侧边栏和每篇文章标题旁边的作者信息里，由 `defaults.avatar` 指定。
+头像显示在首页侧边栏和每篇文章标题旁边的作者信息里，由 `defaults.avatar` 指定；浏览器标签页上的小图标由 `defaults.favicon` 指定。
 
-头像会被强制显示成 80×80 的正方形，所以图片本身最好是正方形。我手上的是一张 16:9 的插画，先用图片工具以脸部为中心裁成 512×512 的小图，再拿来做头像，这样既不会变形，文件也只有几十 KB。
+头像会被强制显示成 80×80 的正方形，所以图片本身最好是正方形。如果原图不是正方形（比如 16:9 的插画），先用图片工具以主体为中心裁出一个正方形（512×512 就够了），再拿来做头像，这样既不会变形，文件也只有几十 KB。
 
 ### 4. 标签页标题
 
-Redefine 在首页的浏览器标签上固定显示“站点标题 - 副标题”，副标题留空时还会回退成主题作者的口号，光改配置去不掉。我只想显示站名，所以在站点根目录新建了 `scripts/home-title.js`，在页面渲染之后改写 `<title>`：
+Redefine 在首页的浏览器标签上固定显示“站点标题 - 副标题”，副标题留空时还会回退成主题作者的口号，光改配置去不掉。如果只想显示站名，可以在站点根目录新建 `scripts/home-title.js`，在页面渲染之后改写 `<title>`：
 
 ```js
 'use strict';
 
-hexo.extend.filter.register('after_render_html', (html) => {
+hexo.extend.filter.register('after_render:html', (html) => {
   const siteTitle =
     (hexo.theme.config.info && hexo.theme.config.info.title) ||
     hexo.config.title;
@@ -326,7 +326,6 @@ Hexo 会自动加载站点 `scripts/` 目录下的脚本。注册时用的 `afte
 | 想改什么 | 配置项 |
 |---|---|
 | 主题色（按钮、链接的强调色） | `colors.primary` |
-| 浏览器标签页上的小图标 | `defaults.favicon` |
 | 导航栏左上角的 logo | `defaults.logo` |
 | 顶部导航和侧边栏的菜单 | `navbar.links`、`home.sidebar.links` |
 | 字体 | `global.fonts` |
@@ -361,29 +360,43 @@ git push
 
 推送后等一两分钟，GitHub Actions 构建完成，文章就上线了。
 
-## 七、踩过的坑
+## 七、常见问题与解决方法
 
-### 1. 仓库的哈希算法不要选 SHA-256
+### 1. 拉取或推送时报错：mismatched algorithms
 
-GitHub 现在允许在新建仓库时选择哈希算法，但 SHA-256 截至 2026 年 12 月初还是[公开预览功能](https://blog.github.com/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview)，而且创建之后不能修改。我第一次建仓库时选了它，结果本地 `git init` 默认创建的是 SHA-1 仓库，两边对不上，拉取和推送都会报错：
+**现象**
 
 ```text
 fatal: mismatched algorithms: client sha1; server sha256
 ```
 
-解决办法只能是删掉仓库，按默认的 SHA-1 重新建一个。
+**原因**：GitHub 允许在新建仓库时选择哈希算法。如果仓库选的是 SHA-256，而本地 `git init` 默认创建的是 SHA-1 仓库，两边对不上，拉取和推送都会失败。SHA-256 截至 2026 年 12 月初还是[公开预览功能](https://blog.github.com/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview)，并且仓库创建之后不能再修改哈希算法。
 
-### 2. 文章的 front matter 里一定要有 date
+**解决方法**：删除仓库，按默认的 SHA-1 重新创建。个人博客没有必要使用 SHA-256。
 
-没有 `date` 的时候，Hexo 会用文件的创建时间。本地看起来一切正常，但 GitHub Actions 每次都是全新签出代码，创建时间每次都不一样，文章的网址就会每次部署都变。
+### 2. 文章的网址每次部署都会变
 
-### 3. Dependabot 建的分支不是部署分支
+**现象**：同一篇文章，本地生成的网址和线上的不一样，线上每次部署后的网址也不同。
 
-推送之后仓库里会多出一个 `dependabot/...` 分支，还附带一个 PR。它来自 `hexo init` 自带的 `.github/dependabot.yml`，作用是每天检查依赖有没有新版本，有就建分支提 PR，和部署无关。在网页上合并之后，记得在本地 `git pull` 一次，否则下次推送会因为落后于远端被拒绝。不想要这个功能的话，删掉 `.github/dependabot.yml` 即可。
+**原因**：文章的 front matter 里没有 `date`。这时 Hexo 会用文件的创建时间，本地看起来一切正常，但 GitHub Actions 每次都是全新签出代码，创建时间每次都不一样。
 
-### 4. 仓库里不要放大文件和密码
+**解决方法**：每篇文章的 front matter 里都写明 `date`。
 
-GitHub 不接受单个超过 100 MB 的文件，`git push` 会被直接拒绝。另外 `source/` 目录下的所有文件都会被发布到网站上，仓库又是公开的，所以密码、私钥之类的东西不要写进任何配置文件。
+### 3. 推送后仓库里多出一个 dependabot 分支和一个 PR
+
+**现象**：推送之后仓库里多出一个 `dependabot/...` 分支，并附带一个 PR。
+
+**原因**：`hexo init` 自带的 `.github/dependabot.yml` 会每天检查依赖有没有新版本，有就自动建分支提 PR。它和部署无关。
+
+**解决方法**：不需要这个功能的话，删掉 `.github/dependabot.yml`。如果要合并它提的 PR，合并之后要在本地 `git pull` 一次，否则下次推送会因为落后于远端被拒绝。
+
+### 4. 推送被拒绝：有文件超过 100 MB
+
+**现象**：`git push` 被拒绝，提示有文件超过了大小限制。
+
+**原因**：GitHub 不接受单个超过 100 MB 的文件。
+
+**解决方法**：把大文件移出仓库。另外要注意 `source/` 目录下的所有文件都会被发布到网站上，而仓库是公开的，密码、私钥之类的信息不要写进任何配置文件。
 
 ## 参考链接
 
