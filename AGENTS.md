@@ -18,3 +18,18 @@
    - 图片和截图里没有暴露账号、路径、IP、桌面信息等。
    - 不涉及他人的隐私。
 3. 确属误报时，在该行或上一行加 `<!-- check-posts: ignore -->` 跳过，并在提交说明里写明原因。
+
+## 文章分类
+
+本站目前使用下面这些分类，新文章的 `categories` 优先从中选择：
+
+`ops`、`web`、`pwn`、`re`、`iot`、`dev`、`C2`、`rt`、`ai`
+
+在文章的 front matter 里这样写：
+
+```yaml
+categories:
+  - ops
+```
+
+分类总览页是 `source/categories/index.md`。Hexo 只显示有文章的分类，空分类不会出现在站点上，有文章归入后自动出现。

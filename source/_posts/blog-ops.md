@@ -1,6 +1,8 @@
 ---
 title: Blog Ops：从零搭建 Hexo 个人博客（GitHub Pages + Redefine）
 date: 2026-04-06 16:21:54
+categories:
+  - ops
 tags:
   - Hexo
   - GitHub Pages

@@ -36,6 +36,9 @@ navbar:
     Archives:
       path: /archives
       icon: fa-regular fa-archive
+    Categories:
+      path: /categories
+      icon: fa-regular fa-folder
 
 # 侧边栏菜单
 home:
@@ -44,6 +47,9 @@ home:
       Archives:
         path: /archives
         icon: fa-regular fa-archive
+      Categories:
+        path: /categories
+        icon: fa-regular fa-folder
 
 articles:
   # 字数统计需要 hexo-wordcount 插件，尚未安装
